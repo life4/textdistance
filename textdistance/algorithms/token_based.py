@@ -126,6 +126,8 @@ class Tversky(_BaseSimilarity):
         intersection = self._count_counters(intersection)         # int
         sequences = [self._count_counters(s) for s in sequences]  # ints
         ks = list(islice(self.ks, len(sequences)))
+        if len(ks) != len(sequences):
+            raise ValueError("Tversky requires a weight for each sequence")
 
         if len(sequences) != 2 or self.bias is None:
             result = intersection
